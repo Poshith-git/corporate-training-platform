@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-person-circle"></i> My Profile</h3>
+
+<div class="card" style="max-width: 500px;">
+  <div class="card-body">
+    <p><strong>Name:</strong> {{ current_user.name }}</p>
+    <p><strong>Email:</strong> {{ current_user.email }}</p>
+    <p><strong>Department:</strong> {{ current_user.department.department_name if current_user.department else '-' }}</p>
+    <p><strong>XP Points:</strong> <span class="badge badge-xp">{{ current_user.xp_points }} XP</span></p>
+    <p>
+      <strong>Current Badge:</strong>
+      {% if badge_name %}
+        <span class="badge bg-info text-dark">{{ badge_icon }} {{ badge_name }}</span>
+      {% else %}
+        <span class="text-muted">None yet — complete a course to earn your first badge.</span>
+      {% endif %}
+    </p>
+    {% if next_badge %}
+    <p class="small text-muted mb-0">
+      Complete {{ next_badge[1] }} more course(s) to earn the <strong>{{ next_badge[0] }}</strong> badge.
+    </p>
+    {% else %}
+    <p class="small text-muted mb-0">You've earned every badge. 🎉</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

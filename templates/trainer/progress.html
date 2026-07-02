@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Progress - {{ course.title }}{% endblock %}
+{% block content %}
+<h3 class="mb-1"><i class="bi bi-graph-up"></i> Employee Progress</h3>
+<p class="text-muted mb-4">{{ course.title }}</p>
+
+<div class="card mb-4">
+  <div class="card-header">Assignments</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>Employee</th><th>Assigned Date</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for a in assignments %}
+        <tr>
+          <td>{{ a.employee.name }}</td>
+          <td>{{ a.assigned_date.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if a.status == 'completed' %}
+              <span class="badge bg-success">Completed</span>
+            {% elif a.status == 'in_progress' %}
+              <span class="badge bg-warning text-dark">In Progress</span>
+            {% else %}
+              <span class="badge bg-secondary">Assigned</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted text-center">No employees assigned yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Quiz Results</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>Employee</th><th>Score</th><th>Status</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>{{ r.employee.name }}</td>
+          <td>{{ r.score }}%</td>
+          <td>
+            {% if r.status == 'pass' %}
+              <span class="badge bg-success">Pass</span>
+            {% else %}
+              <span class="badge bg-danger">Fail</span>
+            {% endif %}
+          </td>
+          <td>{{ r.completion_date.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted text-center">No quiz attempts yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

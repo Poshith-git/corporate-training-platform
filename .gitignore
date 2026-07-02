@@ -1,0 +1,30 @@
+# Virtual Environments
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables
+.env
+
+# SQLite Database
+training_platform.db
+*.db
+
+# Uploaded Files
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Generated Certificates
+static/certificates/*
+!static/certificates/.gitkeep
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card login-card">
+  <div class="card-body p-4">
+    <h3 class="text-center mb-1"><i class="bi bi-mortarboard-fill"></i> Sign In</h3>
+    <p class="text-center text-muted mb-4">Corporate Training and Assessment Platform</p>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+    <hr>
+    <p class="text-muted small mb-0">Demo accounts (after running <code>python seed.py</code>):</p>
+    <ul class="text-muted small">
+      <li>admin@company.com / Admin@123</li>
+      <li>trainer@company.com / Trainer@123</li>
+      <li>employee@company.com / Employee@123</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-trophy"></i> Leaderboard (Top 10)</h3>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>Rank</th><th>Employee</th><th>XP</th><th>Badge</th></tr>
+      </thead>
+      <tbody>
+        {% for emp in employees %}
+        {% set badge_name, badge_icon = badges[emp.id] %}
+        <tr {% if emp.id == current_user.id %}class="table-primary"{% endif %}>
+          <td>
+            {% if loop.index == 1 %}<i class="bi bi-trophy-fill text-warning"></i>{% endif %}
+            {{ loop.index }}
+          </td>
+          <td>{{ emp.name }}</td>
+          <td><span class="badge badge-xp">{{ emp.xp_points }} XP</span></td>
+          <td>
+            {% if badge_name %}
+              <span class="badge bg-info text-dark">{{ badge_icon }} {{ badge_name }}</span>
+            {% else %}
+              <span class="text-muted small">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted text-center">No data yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

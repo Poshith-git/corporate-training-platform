@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-journal-bookmark"></i> Courses</h3>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="POST" class="row g-2">
+      <div class="col-md-3">
+        <input type="text" name="title" class="form-control" placeholder="Course title" required>
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="description" class="form-control" placeholder="Description">
+      </div>
+      <div class="col-md-2">
+        <select name="trainer_id" class="form-select" required>
+          <option value="">Select Trainer</option>
+          {% for t in trainers %}
+          <option value="{{ t.id }}">{{ t.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="department_id" class="form-select">
+          <option value="">No Department</option>
+          {% for dept in departments %}
+          <option value="{{ dept.id }}">{{ dept.department_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>#</th><th>Title</th><th>Trainer</th><th>Department</th><th>Modules</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for course in courses %}
+        <tr>
+          <td>{{ course.id }}</td>
+          <td>{{ course.title }}</td>
+          <td>{{ course.trainer.name }}</td>
+          <td>{{ course.department.department_name if course.department else '-' }}</td>
+          <td>{{ course.modules|length }}</td>
+          <td>
+            <a href="{{ url_for('admin.assign_course', course_id=course.id) }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-person-check"></i> Assign
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted text-center">No courses yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

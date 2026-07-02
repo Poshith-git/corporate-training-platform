@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="mb-0"><i class="bi bi-mortarboard"></i> My Courses</h3>
+  <div class="text-end">
+    <span class="badge badge-xp fs-6">{{ xp }} XP</span>
+    {% if badge_name %}
+      <span class="badge bg-info text-dark fs-6">{{ badge_icon }} {{ badge_name }}</span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for a in assignments %}
+  {% set prog = course_progress[a.course.id] %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ a.course.title }}</h5>
+        <p class="card-text text-muted">{{ a.course.description or "No description." }}</p>
+        <p>
+          {% if a.status == 'completed' %}
+            <span class="badge bg-success">Completed</span>
+          {% elif a.status == 'in_progress' %}
+            <span class="badge bg-warning text-dark">In Progress</span>
+          {% else %}
+            <span class="badge bg-secondary">Assigned</span>
+          {% endif %}
+        </p>
+        <div class="progress mb-2" style="height: 10px;">
+          <div class="progress-bar bg-success" role="progressbar" style="width: {{ prog.pct }}%;"
+               aria-valuenow="{{ prog.pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p class="small text-muted mb-3">{{ prog.completed }}/{{ prog.total }} modules — {{ prog.pct }}%</p>
+        <a href="{{ url_for('employee.course_detail', course_id=a.course.id) }}" class="btn btn-sm btn-primary">Open Course</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No courses assigned to you yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2"></i> Admin Dashboard</h3>
+
+<div class="row g-3">
+  <div class="col-md-4 col-6">
+    <div class="card card-stat p-3 text-center">
+      <div class="text-muted small">Total Employees</div>
+      <div class="display-6">{{ stats.total_employees }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 col-6">
+    <div class="card card-stat p-3 text-center">
+      <div class="text-muted small">Total Courses</div>
+      <div class="display-6">{{ stats.total_courses }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 col-6">
+    <div class="card card-stat p-3 text-center">
+      <div class="text-muted small">Pending Assignments</div>
+      <div class="display-6">{{ stats.pending_assignments }}</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-6">
+    <div class="card card-stat p-3 text-center">
+      <div class="text-muted small">Average Score</div>
+      <div class="display-6">{{ stats.avg_score }}%</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-6">
+    <div class="card card-stat p-3 text-center">
+      <div class="text-muted small">Pass Percentage</div>
+      <div class="display-6">{{ stats.pass_percentage }}%</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('admin.courses') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Create Course</a>
+  <a href="{{ url_for('admin.employees') }}" class="btn btn-outline-secondary"><i class="bi bi-person-plus"></i> Add Employee</a>
+  <a href="{{ url_for('admin.trainers') }}" class="btn btn-outline-secondary"><i class="bi bi-person-badge"></i> Add Trainer</a>
+</div>
+{% endblock %}
