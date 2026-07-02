@@ -37,6 +37,7 @@ class Config:
     # Feature flag for future S3 integration
     USE_S3 = os.environ.get("USE_S3", "false").lower() == "true"
     S3_BUCKET = os.environ.get("S3_BUCKET", "")
+    AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 
     # Gamification
     XP_PER_MODULE_COMPLETE = 10
