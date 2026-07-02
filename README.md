@@ -1,107 +1,323 @@
 # Corporate Training and Assessment Platform (P29)
 
-A Flask-based MVP web application for corporate training management,
-assessments, progress tracking, and certificate generation — built for
-local development first, with a clear upgrade path to AWS Academy Sandbox.
+A Flask-based web application developed as part of the **AWS Academy Cloud Architecting Project (P29)**. The platform enables organizations to manage employee training programs, assessments, certifications, and progress tracking through dedicated Admin, Trainer, and Employee portals.
 
-## Features
+The project is developed and tested locally using **SQLite** and is designed for seamless deployment to the **AWS Academy Sandbox** using Amazon EC2, Amazon RDS, Amazon S3, AWS Lambda, and Amazon CloudWatch.
 
-- **Admin (HR):** manage departments, employees, trainers, courses; assign
-  courses to employees; view analytics/reports.
-- **Trainer:** create courses, upload PDF/PPT/Video materials, build MCQ
-  quizzes, track employee progress.
-- **Employee:** view assigned courses, consume materials, attempt quizzes,
-  auto-download a generated PDF certificate on passing, view XP/leaderboard.
+---
 
-## Tech Stack
+# Features
 
-- Backend: Python Flask + Flask-Login + Flask-SQLAlchemy
-- Frontend: HTML5, Bootstrap 5, vanilla JS
-- Database: MySQL (via PyMySQL)
-- Certificates: reportlab (PDF generation)
+## Admin (HR)
 
-## Local Setup (Phase 1)
+- Manage Departments
+- Manage Trainers
+- Manage Employees
+- Assign Courses to Employees
+- View Reports and Training Analytics
 
-1. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Windows: venv\Scripts\activate
-   ```
+## Trainer
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+- Create and Manage Courses
+- Add Training Modules
+- Upload PDF, PPT, and Video Materials
+- Create MCQ Quizzes
+- Monitor Employee Progress
 
-3. Create a local MySQL database:
-   ```sql
-   CREATE DATABASE training_platform;
-   ```
+## Employee
 
-4. Copy `.env.example` to `.env` and update `DATABASE_URL`, `SECRET_KEY`:
-   ```bash
-   cp .env.example .env
-   ```
+- View Assigned Courses
+- Access Training Materials
+- Complete Modules
+- Attempt Quizzes
+- Download Course Completion Certificate
+- Earn XP Points
+- View Leaderboard and Badges
 
-5. Seed the database (creates tables + demo accounts):
-   ```bash
-   python seed.py
-   ```
+---
 
-6. Run the app:
-   ```bash
-   python app.py
-   ```
-   Visit http://localhost:5000
+# Tech Stack
 
-### Demo accounts (created by seed.py)
+### Backend
+- Python
+- Flask
+- Flask-Login
+- Flask-SQLAlchemy
 
-| Role     | Email                | Password      |
-|----------|-----------------------|---------------|
-| Admin    | admin@company.com     | Admin@123     |
-| Trainer  | trainer@company.com   | Trainer@123   |
-| Employee | employee@company.com  | Employee@123  |
+### Frontend
+- HTML5
+- Bootstrap 5
+- CSS
+- JavaScript
 
-## Project Structure
+### Database
+
+**Local Development**
+- SQLite
+
+**AWS Deployment**
+- Amazon RDS (MySQL)
+
+### File Storage
+
+**Local Development**
+- Local File System
+
+**AWS Deployment**
+- Amazon S3
+
+### Certificate Generation
+
+- ReportLab (PDF)
+
+---
+
+# Project Structure
 
 ```
 CorporateTrainingPlatform/
-├── app.py                  # App factory + entrypoint
-├── config.py                # Config (env-driven)
-├── seed.py                  # DB bootstrap script
+│
+├── app.py
+├── config.py
 ├── requirements.txt
-├── database/db.py           # SQLAlchemy + LoginManager singletons
-├── models/                  # ORM models (User, Department, Course, Module,
-│                             #   Assignment, Quiz, Question, Result, Certificate)
-├── routes/                  # Flask blueprints: auth, admin, trainer, employee
-├── utils/                   # storage.py (uploads), certificate_generator.py,
-│                             #   decorators.py (role_required)
-├── templates/               # Jinja2 templates (base + admin/trainer/employee)
-└── static/                  # CSS, uploads, generated certificates
+├── README.md
+├── seed.py
+│
+├── database/
+│   ├── __init__.py
+│   └── db.py
+│
+├── models/
+│   ├── user.py
+│   ├── department.py
+│   ├── course.py
+│   ├── assignment.py
+│   ├── progress.py
+│   ├── quiz.py
+│   └── result.py
+│
+├── routes/
+│   ├── auth.py
+│   ├── admin.py
+│   ├── trainer.py
+│   └── employee.py
+│
+├── templates/
+│
+├── static/
+│   ├── css/
+│   ├── uploads/
+│   └── certificates/
+│
+└── utils/
+    ├── certificate_generator.py
+    ├── decorators.py
+    ├── gamification.py
+    └── storage.py
 ```
 
-## Phase 2: AWS Academy Sandbox Deployment
+---
 
-This app is designed so only configuration changes (not code rewrites) are
-needed to move to AWS:
+# Requirements
 
-| Local (Phase 1)        | AWS (Phase 2)                          |
-|-------------------------|------------------------------------------|
-| Local MySQL             | Amazon RDS (MySQL) — update `DATABASE_URL` |
-| `static/uploads/` folder | Amazon S3 — set `USE_S3=true`, implement boto3 calls in `utils/storage.py` |
-| `python app.py`         | Amazon EC2 (run with gunicorn + nginx)  |
-| N/A                      | AWS Lambda — optionally move quiz scoring/certificate generation to a Lambda function |
-| N/A                      | Amazon CloudWatch — attach for logs/metrics |
+- Python 3.11 or above
+- Git
+- VS Code (Recommended)
 
-Only allowed AWS services per project constraints: EC2, RDS, S3, Lambda,
-CloudWatch, and (optionally) SNS. No Elastic Beanstalk, Docker/Kubernetes,
-or microservices — keep this as a single monolithic Flask app.
+---
 
-## Notes
+# Local Installation
 
-- Passwords are hashed with Werkzeug's `generate_password_hash`.
-- File upload types are restricted via `config.py` (`ALLOWED_*_EXTENSIONS`).
-- Certificates are generated automatically as PDFs when an employee passes
-  a course quiz (see `utils/certificate_generator.py`).
-- Gamification is intentionally simple: XP points + a leaderboard + an
-  "Achiever" badge shown at 100+ XP — no complex reward engine.
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/Poshith-git/corporate-training-platform.git
+
+cd corporate-training-platform
+```
+
+---
+
+## 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+---
+
+## 3. Activate the Virtual Environment
+
+### Windows (PowerShell)
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Windows (Command Prompt)
+
+```cmd
+.venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 5. Initialize the Database
+
+Run the seed script to create the SQLite database, tables, demo users, and sample course.
+
+```bash
+python seed.py
+```
+
+Expected Output:
+
+```
+Seed complete.
+
+Admin login:
+admin@company.com
+
+Trainer login:
+trainer@company.com
+
+Employee login:
+employee@company.com
+```
+
+---
+
+## 6. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+# Demo Accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@company.com | Admin@123 |
+| Trainer | trainer@company.com | Trainer@123 |
+| Employee | employee@company.com | Employee@123 |
+| Employee | jane@company.com | Employee@123 |
+| Employee | raj@company.com | Employee@123 |
+
+---
+
+# Core Workflow
+
+```
+Admin
+    │
+    ├── Create Departments
+    ├── Add Trainers
+    ├── Add Employees
+    └── Assign Courses
+            │
+            ▼
+Trainer
+    │
+    ├── Create Courses
+    ├── Add Modules
+    ├── Upload Learning Materials
+    └── Create Quiz
+            │
+            ▼
+Employee
+    │
+    ├── View Assigned Course
+    ├── Complete Modules
+    ├── Attempt Quiz
+    ├── Receive Certificate
+    ├── Earn XP
+    └── View Leaderboard
+```
+
+---
+
+# Gamification
+
+The platform includes a lightweight gamification system to encourage employee engagement.
+
+Features include:
+
+- XP Points
+- Progress Tracking
+- Leaderboard
+- Achievement Badge after earning 100+ XP
+
+---
+
+# AWS Academy Sandbox Deployment
+
+The application has been designed for deployment within the AWS Academy Sandbox environment.
+
+## AWS Services Used
+
+| Local Development | AWS Deployment |
+|------------------|----------------|
+| SQLite | Amazon RDS (MySQL) |
+| Local File Storage | Amazon S3 |
+| Flask Development Server | Amazon EC2 |
+| Application Logs | Amazon CloudWatch |
+| Quiz Automation (Optional) | AWS Lambda |
+
+The migration to AWS requires configuration changes only and does not require major application code changes.
+
+---
+
+# Future Enhancements
+
+- Amazon S3 Integration
+- Amazon RDS Integration
+- AWS Lambda Quiz Processing
+- HR System Integration
+- Email Notifications
+- Enhanced Analytics Dashboard
+
+---
+
+# Notes
+
+- Passwords are securely hashed using Werkzeug.
+- Training materials support PDF, PPT/PPTX, and Video formats.
+- Certificates are automatically generated as PDF files when employees successfully complete course assessments.
+- Local development uses SQLite for simplicity.
+- AWS deployment replaces SQLite with Amazon RDS (MySQL).
+
+---
+
+# Team Project
+
+**Project:** P29 – Corporate Training and Assessment Platform
+
+
+
+---
+
+# License
+
+This project is developed for academic purposes 
